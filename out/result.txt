@@ -1,0 +1,18 @@
+cores=4 ram=15G
+edge_en_female_neerja: ok, 1s to make, 11.1s audio
+edge_en_male_prabhat: ok, 1s to make, 11.0s audio
+edge_hi_female_swara: ok, 1s to make, 9.8s audio
+edge_hi_male_madhur: ok, 1s to make, 10.3s audio
+edge_hinglish_neerja: ok, 1s to make, 9.6s audio
+kokoro_en_female_heart: ok, 7s to make, 8.8s audio
+kokoro_en_female_emma_uk: ok, 4s to make, 8.6s audio
+kokoro_hi_female_alpha: ok, 4s to make, 9.1s audio
+kokoro_hi_female_beta: ok, 4s to make, 8.0s audio
+kokoro_hi_male_omega: ok, 4s to make, 9.2s audio
+omnivoice model load 20s, cores 4
+omni_en_female_soft_8: ok, 13s to make, 8.2s audio
+omni_en_female_soft_16: ok, 26s to make, 8.2s audio
+omni_en_female_moderate_16: ok, 25s to make, 8.2s audio
+omni_en_male_soft_16: ok, 25s to make, 8.2s audio
+omni_hi_female_soft_16: ok, 27s to make, 6.7s audio
+omni_hinglish_female_soft_16: ok, 23s to make, 6.0s audio

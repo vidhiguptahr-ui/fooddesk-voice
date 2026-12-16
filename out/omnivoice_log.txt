@@ -1,0 +1,11 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:01,  9.07it/s]Fetching 13 files:  69%|██████▉   | 9/13 [00:00<00:00, 45.53it/s]Fetching 13 files: 100%|██████████| 13/13 [00:18<00:00,  1.46s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 11138.22it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 10652.62it/s]
+omnivoice model load 20s, cores 4
+omni_en_female_soft_8: ok, 13s to make, 8.2s audio
+omni_en_female_soft_16: ok, 26s to make, 8.2s audio
+omni_en_female_moderate_16: ok, 25s to make, 8.2s audio
+omni_en_male_soft_16: ok, 25s to make, 8.2s audio
+omni_hi_female_soft_16: ok, 27s to make, 6.7s audio
+omni_hinglish_female_soft_16: ok, 23s to make, 6.0s audio
