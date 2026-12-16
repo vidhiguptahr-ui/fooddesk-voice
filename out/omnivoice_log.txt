@@ -1,0 +1,13 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:  15%|█▌        | 2/13 [00:00<00:00, 19.55it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:00<00:00, 12.39it/s]Fetching 13 files: 100%|██████████| 13/13 [00:11<00:00,  1.25s/it]Fetching 13 files: 100%|██████████| 13/13 [00:11<00:00,  1.09it/s]
+Traceback (most recent call last):
+  File "/home/runner/work/fooddesk-voice/fooddesk-voice/scripts/voice_test.py", line 51, in <module>
+    t = time.time(); m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32, allow_tokenizer_fallback=True); note(f"omnivoice model load {time.time()-t:.0f}s, cores {os.cpu_count()}")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/omnivoice/models/omnivoice.py", line 347, in from_pretrained
+    model = super().from_pretrained(resolved_path, *args, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4439, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: OmniVoice.__init__() got an unexpected keyword argument 'allow_tokenizer_fallback'
