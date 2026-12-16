@@ -31,7 +31,7 @@ jobs:
       - name: OmniVoice (VoiceStudio engine)
         continue-on-error: true
         run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q omnivoice
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q omnivoice soundfile
           python scripts/voice_test.py omnivoice 2>&1 | tail -30 | tee out/omnivoice_log.txt
       - name: Commit results
         if: always()

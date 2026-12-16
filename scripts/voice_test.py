@@ -43,7 +43,10 @@ elif which == "kokoro":
 elif which == "omnivoice":
     import torch
     from omnivoice.models.omnivoice import OmniVoice
-    from omnivoice.utils.audio import save_audio
+    import soundfile as sf, numpy as np
+    def save_audio(path, a, sr):
+        a = a.detach().cpu().numpy() if hasattr(a, 'detach') else np.asarray(a)
+        sf.write(path, a.squeeze(), sr)
     torch.set_num_threads(os.cpu_count() or 2)
     t = time.time(); m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32, allow_tokenizer_fallback=True); note(f"omnivoice model load {time.time()-t:.0f}s, cores {os.cpu_count()}")
     def ov(text, lang, instruct, steps, name):
