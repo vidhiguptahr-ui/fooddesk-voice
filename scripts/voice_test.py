@@ -48,7 +48,7 @@ elif which == "omnivoice":
         a = a.detach().cpu().numpy() if hasattr(a, 'detach') else np.asarray(a)
         sf.write(path, a.squeeze(), sr)
     torch.set_num_threads(os.cpu_count() or 2)
-    t = time.time(); m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32, allow_tokenizer_fallback=True); note(f"omnivoice model load {time.time()-t:.0f}s, cores {os.cpu_count()}")
+    t = time.time(); m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32); note(f"omnivoice model load {time.time()-t:.0f}s, cores {os.cpu_count()}")
     def ov(text, lang, instruct, steps, name):
         a = m.generate(text=text, language=lang, instruct=instruct, num_step=steps, speed=0.95)
         save_audio("/tmp/o.wav", a[0], m.sampling_rate); return mp3("/tmp/o.wav", name)
