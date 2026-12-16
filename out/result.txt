@@ -1,0 +1,11 @@
+cores=4 ram=15G
+edge_en_female_neerja: FAIL after 2s: [Errno 2] No such file or directory: 'ffprobe'
+edge_en_male_prabhat: FAIL after 11s: [Errno 2] No such file or directory: 'ffprobe'
+edge_hi_female_swara: FAIL after 3s: [Errno 2] No such file or directory: 'ffprobe'
+edge_hi_male_madhur: FAIL after 7s: [Errno 2] No such file or directory: 'ffprobe'
+edge_hinglish_neerja: FAIL after 1s: [Errno 2] No such file or directory: 'ffprobe'
+kokoro_en_female_heart: FAIL after 9s: [Errno 2] No such file or directory: 'ffmpeg'
+kokoro_en_female_emma_uk: FAIL after 4s: [Errno 2] No such file or directory: 'ffmpeg'
+kokoro_hi_female_alpha: FAIL after 4s: [Errno 2] No such file or directory: 'ffmpeg'
+kokoro_hi_female_beta: FAIL after 4s: [Errno 2] No such file or directory: 'ffmpeg'
+kokoro_hi_male_omega: FAIL after 4s: [Errno 2] No such file or directory: 'ffmpeg'
