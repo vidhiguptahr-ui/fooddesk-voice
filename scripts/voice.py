@@ -43,13 +43,31 @@ def omnivoice(text, wav):
     d = _dur(wav)
     return d, _spread(text, d)
 
+def align(orig, timed, dur):
+    """Captions use the WRITTEN words (₹430, not 'rupees'), timed from the spoken ones by position in the text."""
+    words = orig.split()
+    if not timed: return _spread(orig, dur)
+    tot = sum(len(t["w"]) for t in timed) or 1; marks, pos = [], 0
+    for t in timed: marks.append((pos / tot, (pos + len(t["w"])) / tot, t["s"], t["e"])); pos += len(t["w"])
+    def at(f):
+        for a, b, s, e in marks:
+            if f <= b: return s + (e - s) * (max(0.0, f - a) / max(1e-6, b - a))
+        return marks[-1][3]
+    otot = sum(len(w) for w in words) or 1; out, pos = [], 0
+    for w in words:
+        out.append({"w": w, "s": round(at(pos / otot), 2), "e": round(at((pos + len(w)) / otot), 2)}); pos += len(w)
+    return out
+
 def make_voice(text, wav):
+    orig = re.sub(r"\s+", " ", text).strip()
     text = normalize(text)
     if not text: return None
     for name, fn in (("kokoro", kokoro), ("omnivoice", omnivoice)):
         try:
             d, words = fn(text, wav)
-            if d > 1: print("voice:", name, round(d, 1), "s,", len(words), "words"); return d, words
+            if d > 1:
+                words = align(orig, [w for w in words if re.search(r"\w", w["w"])] if name == "kokoro" else [], d)
+                print("voice:", name, round(d, 1), "s,", len(words), "words"); return d, words
         except Exception as e:
             print("voice", name, "failed:", str(e)[:200])
     return None

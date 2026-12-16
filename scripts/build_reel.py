@@ -138,15 +138,22 @@ def caption_pngs(words):
             cand = [(len(re.sub(r"\W", "", t)), i) for i, t in enumerate(toks) if re.sub(r"\W", "", t).lower() not in STOP]
             key = max(cand)[1] if cand and max(cand)[0] >= 5 else None
         size = 78
+        RUPEE_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"  # the display fonts may not have ₹
+        def segs(t):
+            return [(p, p == "₹") for p in re.split(r"(₹)", t) if p]
         while True:
             font = ImageFont.truetype(f_body, size)
-            widths = [font.getlength(t + " ") for t in toks]
+            rfont = ImageFont.truetype(RUPEE_FONT, size) if os.path.exists(RUPEE_FONT) else font
+            widths = [sum((rfont if r else font).getlength(p) for p, r in segs(t)) + font.getlength(" ") for t in toks]
             if sum(widths) < W - 140 or size <= 50: break
             size -= 4
         img = Image.new("RGBA", (W, int(size * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         x = (W - sum(widths)) / 2
         for i, t in enumerate(toks):
-            d.text((x, size * 0.2), t, font=font, fill=(255, 212, 0, 255) if i == key else (255, 255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0, 230))
+            col = (255, 212, 0, 255) if i == key else (255, 255, 255, 255); xx = x
+            for p, r in segs(t):
+                f_ = rfont if r else font
+                d.text((xx, size * 0.2), p, font=f_, fill=col, stroke_width=6, stroke_fill=(0, 0, 0, 230)); xx += f_.getlength(p)
             x += widths[i]
         path = work / f"cap{gi}.png"; img.save(path)
         s0 = VS + g[0]["s"]; e0 = VS + g[-1]["e"] + 0.12
